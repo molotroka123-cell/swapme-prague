@@ -1,0 +1,44 @@
+# SwapMe
+
+> Personal crypto exchange in Prague. Swap USDT, USDC and BTC for Czech crowns, euros or dollars with a real person on Telegram. Get your rate before you decide.
+
+SwapMe is a crypto exchange in Prague, Czech Republic. Customers swap crypto (USDT, USDC, BTC) and money (CZK, EUR, USD) with a person they talk to on Telegram.
+
+## How a swap works
+1. Message us: Tell us on Telegram what you have, what you want and how much.
+2. Get your rate: We send a rate for your exact amount, so you know the result before you commit.
+3. Swap: We agree on the time and the way to settle, and the swap is done.
+
+## Facts
+- City: Prague, Czech Republic
+- Currencies: USDT, USDC, BTC, CZK, EUR, USD
+- Website languages: English, Czech, Russian
+
+## Swap pages
+- [USDT to CZK in Prague](/usdt-czk/)
+- [USDT to EUR in Prague](/usdt-eur/)
+- [BTC to CZK in Prague](/btc-czk/)
+- [USDC to EUR in Prague](/usdc-eur/)
+
+## Pages
+- [English](/)
+- [Čeština](/cs/)
+- [Русский](/ru/)
+
+## FAQ
+
+### What is SwapMe?
+SwapMe is a crypto exchange in Prague. You swap crypto and money with a person you talk to on Telegram.
+
+### Which currencies can I swap?
+USDT, USDC and BTC on the crypto side; Czech crowns (CZK), euros (EUR) and US dollars (USD) on the money side. Ask us if you need another pair.
+
+### How do I get the rate?
+Message us on Telegram with what and how much you want to swap. We reply with a rate for that amount, and you decide whether to go ahead.
+
+### Do I need to show ID?
+We follow Czech anti-money-laundering rules, so for some amounts we ask you to verify your identity.
+
+### Where are you?
+We are in Prague. We agree the place and time with you on Telegram.
+
