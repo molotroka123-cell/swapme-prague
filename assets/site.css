@@ -186,3 +186,59 @@ main>section:not(.hero){max-width:var(--maxw);margin:0 auto;padding:clamp(56px,8
   .faq details[open]::details-content{block-size:auto}
 }
 @media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}}
+/* ---- motion 2.0: transform and opacity only; every effect has a reduced-motion fallback ---- */
+@view-transition{navigation:auto}
+.progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:30;pointer-events:none;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--fox),var(--bokeh))}
+.top{transition:transform .35s var(--ease-out)}
+.top.is-hidden{transform:translateY(-110%)}
+.nav>a:not(.btn){position:relative}
+.nav>a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--fox);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease-out)}
+.btn{position:relative;overflow:hidden;transition:background .15s ease,transform .15s ease,translate .3s var(--ease-out)}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-120%);
+  background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.34) 50%,transparent 65%)}
+@media (hover:hover) and (pointer:fine){
+  .nav>a:not(.btn):hover::after{transform:scaleX(1)}
+  .btn:hover::after{transform:translateX(120%);transition:transform .7s var(--ease-out)}
+  .why-item:hover::after{transform:scaleX(1)}
+  .why-item:hover h3{transform:translateX(10px)}
+  .faq summary:hover h3{color:var(--bokeh)}
+}
+.hero-glow{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,138,30,.2),transparent);transition:opacity .4s ease}
+.hero.has-pointer .hero-glow{opacity:1}
+.hero-art,.hero-copy{will-change:transform}
+
+h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+h2 .w>span{display:inline-block}
+h2.rv .w>span{transform:translateY(112%);transition:transform .85s var(--ease-out);transition-delay:calc(var(--i) * 55ms)}
+h2.rv.in .w>span{transform:none}
+.rv-up{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
+.rv-up.in{opacity:1;transform:none}
+.rv-pop{opacity:0;transform:scale(.92);transition:opacity .5s var(--ease-out),transform .6s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0) * 60ms)}
+.rv-pop.in{opacity:1;transform:none}
+.rv-fox{opacity:0;transform:translateY(46px) rotate(-6deg);transition:opacity .6s var(--ease-out),transform 1s var(--ease-out)}
+.rv-fox.in{opacity:1;transform:none}
+
+.ticker svg{transition:transform .6s var(--ease-in-out)}
+.ticker svg.is-flip{transform:rotate(180deg)}
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:calc(clamp(3rem,6vw,5rem) + 4px);height:2px;z-index:-1;
+  background:linear-gradient(90deg,var(--fox),rgba(255,89,0,0));transform:scaleX(0);transform-origin:0 50%;transition:transform 1.5s var(--ease-in-out) .1s}
+.steps.is-in::before{transform:scaleX(1)}
+.why-item{position:relative}
+.why-item::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--fox);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease-out)}
+.why-item h3{transition:transform .35s var(--ease-out)}
+.faq summary h3{transition:color .2s ease}
+
+.marquee{overflow:hidden;border-top:1px solid var(--line);padding:clamp(18px,3vw,34px) 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:sm-marquee 46s linear infinite}
+.marquee-track span{font:700 clamp(2rem,6vw,4.6rem)/1 var(--display);white-space:nowrap;padding-right:.5em;color:var(--night);-webkit-text-stroke:3px #5B5651;paint-order:stroke fill}
+.marquee-track b{color:var(--fox);-webkit-text-stroke:0;font-weight:700}
+.marquee-track i{font-style:normal;color:var(--fox);-webkit-text-stroke:0}
+@keyframes sm-marquee{to{transform:translateX(-50%)}}
+@keyframes sm-bob{50%{translate:0 -10px;rotate:-1.5deg}}
+@media (prefers-reduced-motion:no-preference){.final-fox{animation:sm-bob 5.5s ease-in-out infinite}}
+@media (max-width:900px){.steps::before{display:none}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.top,.btn{transition:none}}

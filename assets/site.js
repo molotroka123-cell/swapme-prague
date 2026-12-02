@@ -52,7 +52,8 @@ if (ticker && !reduce) {
       el.classList.remove('is-in');
     }, 450);
   }, delay);
-  const step = () => { i = (i + 1) % pairs.length; roll(slots[0], pairs[i][0], 0); roll(slots[1], pairs[i][1], 90); };
+  const mark = ticker.querySelector('svg');
+  const step = () => { i = (i + 1) % pairs.length; roll(slots[0], pairs[i][0], 0); roll(slots[1], pairs[i][1], 90); if (mark) mark.classList.toggle('is-flip'); };
   new IntersectionObserver(([e]) => {
     clearInterval(timer);
     if (e.isIntersecting) timer = setInterval(step, 2400);
@@ -219,3 +220,97 @@ function start(THREE) {
     play();
   });
 }
+// ---- motion 2.0: scroll progress, hiding header, hero parallax, pointer glow, section reveals, magnetic buttons ----
+(() => {
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const wide = window.matchMedia('(min-width: 901px)');
+  const bar = document.querySelector('.progress'), top = document.querySelector('.top');
+  const hero = document.querySelector('.hero'), art = document.querySelector('.hero-art'), copy = document.querySelector('.hero-copy');
+
+  // section headings are split into words so they can rise out of a mask
+  document.querySelectorAll('main h2').forEach((h) => {
+    if (h.children.length) return;
+    const words = h.textContent.trim().split(/\s+/);
+    h.textContent = '';
+    words.forEach((w, i) => {
+      const outer = document.createElement('span'), inner = document.createElement('span');
+      outer.className = 'w'; inner.style.setProperty('--i', i); inner.textContent = w;
+      outer.appendChild(inner); h.appendChild(outer);
+      if (i < words.length - 1) h.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  // reveals: only what starts below the fold is hidden, so nothing flashes and no-JS shows everything
+  if (!reduce && 'IntersectionObserver' in window) {
+    const fold = window.innerHeight * 0.92;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    const mark = (sel, cls, stagger) => {
+      const seen = new Map();
+      document.querySelectorAll(sel).forEach((el) => {
+        if (el.getBoundingClientRect().top < fold) return;
+        const n = seen.get(el.parentNode) || 0; seen.set(el.parentNode, n + 1);
+        if (stagger) el.style.setProperty('--i', Math.min(n, 6));
+        el.classList.add(cls); io.observe(el);
+      });
+    };
+    mark('main h2', 'rv', false);
+    mark('.pairs>p, .ticker, .popular-h, .final>div, .where-note', 'rv-up', false);
+    mark('.chips li', 'rv-pop', true);
+    mark('.pair-links li, .steps li, .why-item, .where-grid>div, .faq details', 'rv-up', true);
+    mark('.final-fox', 'rv-fox', false);
+  }
+
+  // one scroll handler per frame: progress bar, header, hero parallax
+  let ticking = false, last = window.scrollY;
+  function onScroll() {
+    ticking = false;
+    const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    if (top && !top.contains(document.activeElement)) {
+      if (y > 320 && y > last + 4) top.classList.add('is-hidden');
+      else if (y < last - 4 || y <= 320) top.classList.remove('is-hidden');
+    }
+    last = y;
+    if (hero && art && copy && !reduce) {
+      if (wide.matches) {
+        const p = Math.min(1, y / (hero.offsetHeight || 1));
+        art.style.transform = 'translate3d(0,' + (p * 70).toFixed(1) + 'px,0) scale(' + (1 - p * 0.06).toFixed(3) + ')';
+        copy.style.transform = 'translate3d(0,' + (-p * 36).toFixed(1) + 'px,0)';
+        copy.style.opacity = (1 - p * 0.85).toFixed(3);
+      } else if (art.style.transform) { art.style.transform = ''; copy.style.transform = ''; copy.style.opacity = ''; }
+    }
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  if (!fine || reduce) return;
+
+  // warm light that follows the pointer across the hero
+  const glow = hero && hero.querySelector('.hero-glow');
+  if (glow) {
+    let gx = 0, gy = 0, tx = 0, ty = 0, raf = 0;
+    const tick = () => {
+      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+      glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
+      raf = Math.abs(tx - gx) + Math.abs(ty - gy) > 0.5 ? requestAnimationFrame(tick) : 0;
+    };
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = e.clientX - r.left; ty = e.clientY - r.top;
+      hero.classList.add('has-pointer');
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => hero.classList.remove('has-pointer'));
+  }
+
+  // main buttons lean a few pixels towards the pointer
+  document.querySelectorAll('.btn:not(.btn-small)').forEach((b) => {
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.translate = (((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(1) + 'px ' + (((e.clientY - r.top) / r.height - 0.5) * 8).toFixed(1) + 'px';
+    }, { passive: true });
+    b.addEventListener('pointerleave', () => { b.style.translate = '0 0'; });
+  });
+})();

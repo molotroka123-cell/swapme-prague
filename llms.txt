@@ -10,15 +10,17 @@ SwapMe is a crypto exchange in Prague, Czech Republic. Customers swap crypto (US
 3. Swap: We agree on the time and the way to settle, and the swap is done.
 
 ## Facts
-- City: Prague, Czech Republic
+- City: Prague, Czech Republic (Na Poříčí 1071/17, 110 00 Praha)
 - Currencies: USDT, USDC, BTC, CZK, EUR, USD
 - Website languages: English, Czech, Russian
+- Contact: Telegram https://t.me/swapme420
 
 ## Swap pages
 - [USDT to CZK in Prague](/usdt-czk/)
 - [USDT to EUR in Prague](/usdt-eur/)
 - [BTC to CZK in Prague](/btc-czk/)
 - [USDC to EUR in Prague](/usdc-eur/)
+- Hours: Every day 10:00–18:00. Office visits by appointment only.
 
 ## Pages
 - [English](/)
@@ -40,5 +42,5 @@ Message us on Telegram with what and how much you want to swap. We reply with a 
 We follow Czech anti-money-laundering rules, so for some amounts we ask you to verify your identity.
 
 ### Where are you?
-We are in Prague. We agree the place and time with you on Telegram.
+We are in Prague. Na Poříčí 1071/17, 110 00 Praha.
 
