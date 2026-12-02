@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SwapMe: Směnárna kryptoměn Praha | USDT, BTC na CZK, EUR, USD</title>
-<meta name="description" content="Osobní směnárna kryptoměn v Praze. Směňte USDT, USDC a BTC za koruny, eura nebo dolary s živým člověkem na Telegramu. Kurz znáte dřív, než se rozhodnete.">
+<meta name="description" content="Osobní směnárna kryptoměn v Praze. Směňte USDT, USDC a BTC za koruny, eura nebo dolary se živým člověkem na Telegramu. Kurz znáte dřív, než se rozhodnete.">
 <link rel="canonical" href="/cs/">
 <link rel="alternate" hreflang="en" href="/">
 <link rel="alternate" hreflang="cs" href="/cs/">
@@ -15,9 +15,9 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SwapMe">
 <meta property="og:title" content="SwapMe: Směnárna kryptoměn Praha | USDT, BTC na CZK, EUR, USD">
-<meta property="og:description" content="Osobní směnárna kryptoměn v Praze. Směňte USDT, USDC a BTC za koruny, eura nebo dolary s živým člověkem na Telegramu. Kurz znáte dřív, než se rozhodnete.">
+<meta property="og:description" content="Osobní směnárna kryptoměn v Praze. Směňte USDT, USDC a BTC za koruny, eura nebo dolary se živým člověkem na Telegramu. Kurz znáte dřív, než se rozhodnete.">
 <meta property="og:url" content="/cs/">
-<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:image" content="../assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="cs_CZ">
@@ -38,8 +38,6 @@
    "@id": "/#org",
    "name": "SwapMe",
    "url": "/",
-   "logo": "/assets/logo-mark.png",
-   "image": "/assets/og.jpg",
    "description": "Personal crypto exchange in Prague. Swap USDT, USDC and BTC for Czech crowns, euros or dollars with a real person on Telegram. Get your rate before you decide.",
    "areaServed": {
     "@type": "City",
@@ -84,7 +82,7 @@
    "url": "/cs/",
    "name": "SwapMe: Směnárna kryptoměn Praha | USDT, BTC na CZK, EUR, USD",
    "inLanguage": "cs",
-   "description": "Osobní směnárna kryptoměn v Praze. Směňte USDT, USDC a BTC za koruny, eura nebo dolary s živým člověkem na Telegramu. Kurz znáte dřív, než se rozhodnete.",
+   "description": "Osobní směnárna kryptoměn v Praze. Směňte USDT, USDC a BTC za koruny, eura nebo dolary se živým člověkem na Telegramu. Kurz znáte dřív, než se rozhodnete.",
    "about": {
     "@id": "/#org"
    }
@@ -129,7 +127,7 @@
      "name": "Kde vás najdu?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Jsme v Praze. Na Poříčí 1071/17, 110 00 Praha."
+      "text": "Jsme v Praze. Na Poříčí 1071/17, 110 00 Praha. Před návštěvou nám napište na Telegram."
      }
     }
    ]
@@ -157,16 +155,16 @@
   <div class="hero-copy">
     <p class="kicker">Praha, Česká republika</p>
     <h1><span class="w"><span style="--i:0">Vaše</span></span> <span class="w"><span style="--i:1">krypto,</span></span> <span class="w"><span style="--i:2">směněné</span></span> <span class="w"><span style="--i:3">v</span></span> <span class="w"><span style="--i:4">Praze</span></span></h1>
-    <p class="lead">SwapMe je osobní směnárna kryptoměn v Praze. Směňte USDT, USDC a BTC za koruny, eura nebo dolary a po celou dobu mluvte s živým člověkem na Telegramu.</p>
-    <form class="builder" data-builder data-tg="swapme420" data-msg="Dobrý den, SwapMe! Chtěl(a) bych směnit {amount}{have} na {want}." data-soon="Odkaz na náš Telegram tu bude už brzy.">
+    <p class="lead">SwapMe je osobní směnárna kryptoměn v Praze. Směňte USDT, USDC a BTC za koruny, eura nebo dolary a po celou dobu mluvte se živým člověkem na Telegramu.</p>
+    <form class="builder" action="https://t.me/swapme420" method="get" target="_blank" rel="noopener" data-builder data-err="Zadejte prosím částku jen číslicemi." data-tg="swapme420" data-msg="Dobrý den, SwapMe! Mám zájem o směnu {amount}{have} na {want}." data-soon="Odkaz na náš Telegram tu bude už brzy.">
       <div class="field"><label for="have">Mám</label><select id="have" name="have"><option value="USDT" selected>USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="CZK">CZK</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div>
       <button class="flip" type="button" data-flip aria-label="Prohodit směr" title="Prohodit směr">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 7h12m0 0-4-4m4 4-4 4M17 17H5m0 0 4 4m-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="field"><label for="want">Chci</label><select id="want" name="want"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="CZK" selected>CZK</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div>
-      <div class="field field-amount"><label for="amount">Částka</label><input id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="např. 1000"></div>
+      <div class="field field-amount"><label for="amount">Částka</label><input id="amount" name="amount" inputmode="decimal" enterkeyhint="send" autocomplete="off" placeholder="např. 1000"></div>
       <button class="btn btn-go" type="submit">Zjistit dnešní kurz na Telegramu</button>
-      <p class="builder-note" data-note>Odpovíme kurzem pro vaši částku. Jestli směnu provedete, rozhodnete vy.</p>
+      <p class="builder-note" data-note aria-live="polite">Odpovíme kurzem pro vaši částku. Jestli směnu provedete, rozhodnete vy.</p>
     </form>
   </div>
   <div class="hero-art" data-stage data-fox="../assets/fox.webp">
@@ -210,7 +208,7 @@
 
 <section class="faq" id="faq" aria-labelledby="faq-h">
   <h2 id="faq-h">Otázky</h2>
-  <details><summary><h3>Co je SwapMe?</h3></summary><p>SwapMe je směnárna kryptoměn v Praze. Kryptoměny a peníze směňujete s člověkem, se kterým mluvíte na Telegramu.</p></details><details><summary><h3>Jaké měny můžu směnit?</h3></summary><p>Kryptoměny USDT, USDC a BTC a peníze v korunách (CZK), eurech (EUR) a amerických dolarech (USD). Pokud potřebujete jiný pár, zeptejte se.</p></details><details><summary><h3>Jak zjistím kurz?</h3></summary><p>Napište nám na Telegram, co a kolik chcete směnit. Odpovíme kurzem pro tuto částku a vy se rozhodnete.</p></details><details><summary><h3>Potřebuji doklad totožnosti?</h3></summary><p>Řídíme se českými pravidly proti praní peněz, proto vás u některých částek požádáme o ověření totožnosti.</p></details><details><summary><h3>Kde vás najdu?</h3></summary><p>Jsme v Praze. Na Poříčí 1071/17, 110 00 Praha.</p></details>
+  <details><summary><h3>Co je SwapMe?</h3></summary><p>SwapMe je směnárna kryptoměn v Praze. Kryptoměny a peníze směňujete s člověkem, se kterým mluvíte na Telegramu.</p></details><details><summary><h3>Jaké měny můžu směnit?</h3></summary><p>Kryptoměny USDT, USDC a BTC a peníze v korunách (CZK), eurech (EUR) a amerických dolarech (USD). Pokud potřebujete jiný pár, zeptejte se.</p></details><details><summary><h3>Jak zjistím kurz?</h3></summary><p>Napište nám na Telegram, co a kolik chcete směnit. Odpovíme kurzem pro tuto částku a vy se rozhodnete.</p></details><details><summary><h3>Potřebuji doklad totožnosti?</h3></summary><p>Řídíme se českými pravidly proti praní peněz, proto vás u některých částek požádáme o ověření totožnosti.</p></details><details><summary><h3>Kde vás najdu?</h3></summary><p>Jsme v Praze. Na Poříčí 1071/17, 110 00 Praha. Před návštěvou nám napište na Telegram.</p></details>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>USDT <b>&rarr;</b> CZK <i>·</i> </span><span>BTC <b>&rarr;</b> EUR <i>·</i> </span><span>USDC <b>&rarr;</b> EUR <i>·</i> </span><span>BTC <b>&rarr;</b> CZK <i>·</i> </span><span>USDT <b>&rarr;</b> USD <i>·</i> </span><span>USDT <b>&rarr;</b> CZK <i>·</i> </span><span>USDT <b>&rarr;</b> EUR <i>·</i> </span><span>BTC <b>&rarr;</b> CZK <i>·</i> </span><span>USDC <b>&rarr;</b> EUR <i>·</i> </span><span>USDT <b>&rarr;</b> CZK <i>·</i> </span><span>BTC <b>&rarr;</b> EUR <i>·</i> </span><span>USDC <b>&rarr;</b> EUR <i>·</i> </span><span>BTC <b>&rarr;</b> CZK <i>·</i> </span><span>USDT <b>&rarr;</b> USD <i>·</i> </span><span>USDT <b>&rarr;</b> CZK <i>·</i> </span><span>USDT <b>&rarr;</b> EUR <i>·</i> </span><span>BTC <b>&rarr;</b> CZK <i>·</i> </span><span>USDC <b>&rarr;</b> EUR <i>·</i> </span></div></div>

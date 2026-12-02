@@ -17,7 +17,7 @@
 <meta property="og:title" content="SwapMe: обмен криптовалюты в Праге | USDT, BTC на CZK, EUR, USD">
 <meta property="og:description" content="Обменник криптовалюты в Праге. Меняйте USDT, USDC и BTC на кроны, евро или доллары с живым человеком в Telegram. Курс вы узнаёте до того, как решите.">
 <meta property="og:url" content="/ru/">
-<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:image" content="../assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ru_RU">
@@ -38,8 +38,6 @@
    "@id": "/#org",
    "name": "SwapMe",
    "url": "/",
-   "logo": "/assets/logo-mark.png",
-   "image": "/assets/og.jpg",
    "description": "Personal crypto exchange in Prague. Swap USDT, USDC and BTC for Czech crowns, euros or dollars with a real person on Telegram. Get your rate before you decide.",
    "areaServed": {
     "@type": "City",
@@ -129,7 +127,7 @@
      "name": "Где вы находитесь?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Мы в Праге. Na Poříčí 1071/17, 110 00 Praha."
+      "text": "Мы в Праге. Na Poříčí 1071/17, 110 00 Praha. Перед визитом напишите нам в Telegram."
      }
     }
    ]
@@ -158,15 +156,15 @@
     <p class="kicker">Прага, Чехия</p>
     <h1><span class="w"><span style="--i:0">Обменяем</span></span> <span class="w"><span style="--i:1">вашу</span></span> <span class="w"><span style="--i:2">крипту</span></span> <span class="w"><span style="--i:3">в</span></span> <span class="w"><span style="--i:4">Праге</span></span></h1>
     <p class="lead">SwapMe — обменник криптовалюты в Праге. Меняйте USDT, USDC и BTC на кроны, евро или доллары и общайтесь с живым человеком в Telegram от начала до конца.</p>
-    <form class="builder" data-builder data-tg="swapme420" data-msg="Здравствуйте, SwapMe! Хочу обменять {amount}{have} на {want}." data-soon="Ссылка на наш Telegram скоро появится здесь.">
+    <form class="builder" action="https://t.me/swapme420" method="get" target="_blank" rel="noopener" data-builder data-err="Укажите сумму только цифрами." data-tg="swapme420" data-msg="Здравствуйте, SwapMe! Хочу обменять {amount}{have} на {want}." data-soon="Ссылка на наш Telegram скоро появится здесь.">
       <div class="field"><label for="have">У меня</label><select id="have" name="have"><option value="USDT" selected>USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="CZK">CZK</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div>
       <button class="flip" type="button" data-flip aria-label="Поменять направление" title="Поменять направление">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 7h12m0 0-4-4m4 4-4 4M17 17H5m0 0 4 4m-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="field"><label for="want">Хочу</label><select id="want" name="want"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="CZK" selected>CZK</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div>
-      <div class="field field-amount"><label for="amount">Сумма</label><input id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="например, 1000"></div>
-      <button class="btn btn-go" type="submit">Узнать курс в Telegram</button>
-      <p class="builder-note" data-note>Мы ответим курсом на вашу сумму. Решение об обмене принимаете вы.</p>
+      <div class="field field-amount"><label for="amount">Сумма</label><input id="amount" name="amount" inputmode="decimal" enterkeyhint="send" autocomplete="off" placeholder="например, 1000"></div>
+      <button class="btn btn-go" type="submit">Узнать курс на сегодня в Telegram</button>
+      <p class="builder-note" data-note aria-live="polite">Мы ответим курсом на вашу сумму. Решение об обмене принимаете вы.</p>
     </form>
   </div>
   <div class="hero-art" data-stage data-fox="../assets/fox.webp">
@@ -210,7 +208,7 @@
 
 <section class="faq" id="faq" aria-labelledby="faq-h">
   <h2 id="faq-h">Вопросы</h2>
-  <details><summary><h3>Что такое SwapMe?</h3></summary><p>SwapMe — обменник криптовалюты в Праге. Вы меняете крипту и деньги с человеком, с которым общаетесь в Telegram.</p></details><details><summary><h3>Какие валюты можно обменять?</h3></summary><p>Криптовалюты USDT, USDC и BTC и деньги в чешских кронах (CZK), евро (EUR) и долларах США (USD). Если нужна другая пара, спросите нас.</p></details><details><summary><h3>Как узнать курс?</h3></summary><p>Напишите нам в Telegram, что и сколько хотите обменять. Мы ответим курсом на эту сумму, а решение за вами.</p></details><details><summary><h3>Нужен ли документ?</h3></summary><p>Мы соблюдаем чешские правила противодействия отмыванию денег, поэтому для некоторых сумм просим подтвердить личность.</p></details><details><summary><h3>Где вы находитесь?</h3></summary><p>Мы в Праге. Na Poříčí 1071/17, 110 00 Praha.</p></details>
+  <details><summary><h3>Что такое SwapMe?</h3></summary><p>SwapMe — обменник криптовалюты в Праге. Вы меняете крипту и деньги с человеком, с которым общаетесь в Telegram.</p></details><details><summary><h3>Какие валюты можно обменять?</h3></summary><p>Криптовалюты USDT, USDC и BTC и деньги в чешских кронах (CZK), евро (EUR) и долларах США (USD). Если нужна другая пара, спросите нас.</p></details><details><summary><h3>Как узнать курс?</h3></summary><p>Напишите нам в Telegram, что и сколько хотите обменять. Мы ответим курсом на эту сумму, а решение за вами.</p></details><details><summary><h3>Нужен ли документ?</h3></summary><p>Мы соблюдаем чешские правила противодействия отмыванию денег, поэтому для некоторых сумм просим подтвердить личность.</p></details><details><summary><h3>Где вы находитесь?</h3></summary><p>Мы в Праге. Na Poříčí 1071/17, 110 00 Praha. Перед визитом напишите нам в Telegram.</p></details>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>USDT <b>&rarr;</b> CZK <i>·</i> </span><span>BTC <b>&rarr;</b> EUR <i>·</i> </span><span>USDC <b>&rarr;</b> EUR <i>·</i> </span><span>BTC <b>&rarr;</b> CZK <i>·</i> </span><span>USDT <b>&rarr;</b> USD <i>·</i> </span><span>USDT <b>&rarr;</b> CZK <i>·</i> </span><span>USDT <b>&rarr;</b> EUR <i>·</i> </span><span>BTC <b>&rarr;</b> CZK <i>·</i> </span><span>USDC <b>&rarr;</b> EUR <i>·</i> </span><span>USDT <b>&rarr;</b> CZK <i>·</i> </span><span>BTC <b>&rarr;</b> EUR <i>·</i> </span><span>USDC <b>&rarr;</b> EUR <i>·</i> </span><span>BTC <b>&rarr;</b> CZK <i>·</i> </span><span>USDT <b>&rarr;</b> USD <i>·</i> </span><span>USDT <b>&rarr;</b> CZK <i>·</i> </span><span>USDT <b>&rarr;</b> EUR <i>·</i> </span><span>BTC <b>&rarr;</b> CZK <i>·</i> </span><span>USDC <b>&rarr;</b> EUR <i>·</i> </span></div></div>

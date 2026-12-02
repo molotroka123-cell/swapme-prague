@@ -17,15 +17,30 @@ if (builder) {
     have.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], opts);
     want.animate([{ transform: `translate(${-dx}px, ${-dy}px)` }, { transform: 'none' }], opts);
   });
+  const note = builder.querySelector('[data-note]'), noteText = note.textContent;
+  let prevHave = have.value, prevWant = want.value;
+  const sync = () => { prevHave = have.value; prevWant = want.value; };
+  have.addEventListener('change', () => { if (have.value === want.value) want.value = prevHave; sync(); });
+  want.addEventListener('change', () => { if (want.value === have.value) have.value = prevWant; sync(); });
+  flip.addEventListener('click', sync);
+  amount.addEventListener('input', () => {
+    if (!amount.hasAttribute('aria-invalid')) return;
+    amount.removeAttribute('aria-invalid'); note.textContent = noteText; note.classList.remove('is-alert');
+  });
   builder.addEventListener('submit', (e) => {
     e.preventDefault();
-    const amt = amount.value.trim().replace(/[^\d.,\s]/g, '');
+    const raw = amount.value.trim();
+    if (raw && !/^\d[\d\s.,]*$/.test(raw)) {
+      note.textContent = builder.dataset.err; note.classList.add('is-alert');
+      amount.setAttribute('aria-invalid', 'true'); amount.focus();
+      return;
+    }
+    const amt = raw.replace(/\s+/g, ' ');
     const msg = builder.dataset.msg
       .replace('{amount}', amt ? amt + ' ' : '')
       .replace('{have}', have.value)
       .replace('{want}', want.value);
     if (!builder.dataset.tg) {
-      const note = builder.querySelector('[data-note]');
       note.textContent = builder.dataset.soon;
       note.classList.add('is-alert');
       return;
@@ -64,7 +79,7 @@ if (ticker && !reduce) {
 document.querySelectorAll('[data-reveal]').forEach((el) => {
   const io = new IntersectionObserver(([e]) => {
     if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); }
-  }, { threshold: 0.4 });
+  }, { threshold: 0.25 });
   io.observe(el);
 });
 
@@ -73,7 +88,7 @@ function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
   catch (e) { return false; }
 }
-if (stage && webglOK()) {
+if (stage && !reduce && !(navigator.connection && navigator.connection.saveData) && webglOK()) {
   import(new URL('vendor/three.module.min.js', import.meta.url).href).then(start).catch(() => {});
 }
 
@@ -154,6 +169,7 @@ function start(THREE) {
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
     pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
@@ -178,16 +194,17 @@ function start(THREE) {
   }
 
   function render(t) {
-    pointer.x += (pointer.tx - pointer.x) * 0.05;
-    pointer.y += (pointer.ty - pointer.y) * 0.05;
+    const dt = Math.min(0.05, Math.max(0, t - lastT)); lastT = t;
+    const k = 1 - Math.pow(0.95, dt * 60);   // same feel as 0.05/frame at 60Hz, on any refresh rate
+    pointer.x += (pointer.tx - pointer.x) * k;
+    pointer.y += (pointer.ty - pointer.y) * k;
     world.rotation.y = pointer.x * 0.22;
     world.rotation.x = pointer.y * 0.08;
-    fox.position.y = Math.sin(t * 1.3) * 0.05;
+    fox.position.y = Math.sin((t - 1.2) * 1.3) * 0.05;   // first frame (t=1.2) sits exactly on the <img>
     fox.rotation.y = -world.rotation.y * 0.6;
     if (introStart < 0) introStart = t;
     if (intro < 1) { const p = Math.min(1, (t - introStart) / 1.4); intro = 1 - Math.pow(1 - p, 3); }
-    const dt = Math.min(0.05, Math.max(0, t - lastT)); lastT = t;
-    boost *= 0.94;
+    boost *= Math.pow(0.94, dt * 60);
     phase += dt * (0.75 + boost);
     const a = reduce ? t * 0.75 : phase;
     place(orange, a);
@@ -214,10 +231,15 @@ function start(THREE) {
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     foxMat.map = tex; foxMat.needsUpdate = true;
     fox.scale.set(FOX_H * tex.image.width / tex.image.height, FOX_H, 1);
-    loaded = true;
-    render(1.2);
-    stage.classList.add('is-live');
-    play();
+    // let the <img> finish its sm-pop intro, then hand over, so the fox has one entrance whatever the load time
+    const img = stage.querySelector('.hero-fox');
+    const pending = img && img.getAnimations ? img.getAnimations().map((an) => an.finished.catch(() => {})) : [];
+    Promise.all(pending).then(() => {
+      loaded = true;
+      render(1.2);
+      stage.classList.add('is-live');
+      play();
+    });
   });
 }
 // ---- motion 2.0: scroll progress, hiding header, hero parallax, pointer glow, section reveals, magnetic buttons ----
@@ -245,32 +267,38 @@ function start(THREE) {
     const fold = window.innerHeight * 0.92;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px 6% 0px', threshold: 0.01 });
     const mark = (sel, cls, stagger) => {
       const seen = new Map();
       document.querySelectorAll(sel).forEach((el) => {
         if (el.getBoundingClientRect().top < fold) return;
         const n = seen.get(el.parentNode) || 0; seen.set(el.parentNode, n + 1);
-        if (stagger) el.style.setProperty('--i', Math.min(n, 6));
+        if (stagger) el.style.setProperty('--i', Math.min(n, wide.matches ? 5 : 2));
         el.classList.add(cls); io.observe(el);
       });
     };
     mark('main h2', 'rv', false);
     mark('.pairs>p, .ticker, .popular-h, .final>div, .where-note', 'rv-up', false);
     mark('.chips li', 'rv-pop', true);
-    mark('.pair-links li, .steps li, .why-item, .where-grid>div, .faq details', 'rv-up', true);
+    mark('.pair-links li, .why-item, .where-grid>div, .faq details', 'rv-up', true);
+    const st = document.querySelector('.steps');
+    if (st && st.getBoundingClientRect().top >= fold) st.classList.add('is-pending');
     mark('.final-fox', 'rv-fox', false);
   }
 
   // one scroll handler per frame: progress bar, header, hero parallax
-  let ticking = false, last = window.scrollY;
+  let ticking = false, last = window.scrollY, dir = 0, anchor = last;
+  if (top) top.addEventListener('focusin', () => top.classList.remove('is-hidden'));
   function onScroll() {
     ticking = false;
     const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
-    if (top && !top.contains(document.activeElement)) {
-      if (y > 320 && y > last + 4) top.classList.add('is-hidden');
-      else if (y < last - 4 || y <= 320) top.classList.remove('is-hidden');
+    if (top) {
+      const d = y > last ? 1 : y < last ? -1 : 0;   // frames with no movement keep the current direction
+      if (d && d !== dir) { dir = d; anchor = last; }
+      if (y <= 320 || reduce) top.classList.remove('is-hidden');
+      else if (dir > 0 && y - anchor > 48 && !top.matches(':focus-within')) top.classList.add('is-hidden');
+      else if (dir < 0 && anchor - y > 24) top.classList.remove('is-hidden');
     }
     last = y;
     if (hero && art && copy && !reduce) {
@@ -278,8 +306,8 @@ function start(THREE) {
         const p = Math.min(1, y / (hero.offsetHeight || 1));
         art.style.transform = 'translate3d(0,' + (p * 70).toFixed(1) + 'px,0) scale(' + (1 - p * 0.06).toFixed(3) + ')';
         copy.style.transform = 'translate3d(0,' + (-p * 36).toFixed(1) + 'px,0)';
-        copy.style.opacity = (1 - p * 0.85).toFixed(3);
-      } else if (art.style.transform) { art.style.transform = ''; copy.style.transform = ''; copy.style.opacity = ''; }
+        art.style.willChange = copy.style.willChange = p < 1 ? 'transform' : 'auto';
+      } else if (art.style.transform) { art.style.transform = ''; copy.style.transform = ''; art.style.willChange = copy.style.willChange = ''; }
     }
   }
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -306,7 +334,7 @@ function start(THREE) {
   }
 
   // main buttons lean a few pixels towards the pointer
-  document.querySelectorAll('.btn:not(.btn-small)').forEach((b) => {
+  document.querySelectorAll('.btn:not(.btn-small):not(.btn-go)').forEach((b) => {
     b.addEventListener('pointermove', (e) => {
       const r = b.getBoundingClientRect();
       b.style.translate = (((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(1) + 'px ' + (((e.clientY - r.top) / r.height - 0.5) * 8).toFixed(1) + 'px';

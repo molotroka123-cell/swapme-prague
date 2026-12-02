@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Směna BTC na CZK v Praze | SwapMe</title>
-<meta name="description" content="Směňte BTC na CZK v Praze s živým člověkem na Telegramu. Kurz pro vaši přesnou částku znáte dřív, než se rozhodnete.">
+<meta name="description" content="Směňte BTC na CZK v Praze se živým člověkem na Telegramu. Kurz pro vaši přesnou částku znáte dřív, než se rozhodnete.">
 <link rel="canonical" href="/cs/btc-czk/">
 <link rel="alternate" hreflang="en" href="/btc-czk/">
 <link rel="alternate" hreflang="cs" href="/cs/btc-czk/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SwapMe">
 <meta property="og:title" content="Směna BTC na CZK v Praze | SwapMe">
-<meta property="og:description" content="Směňte BTC na CZK v Praze s živým člověkem na Telegramu. Kurz pro vaši přesnou částku znáte dřív, než se rozhodnete.">
+<meta property="og:description" content="Směňte BTC na CZK v Praze se živým člověkem na Telegramu. Kurz pro vaši přesnou částku znáte dřív, než se rozhodnete.">
 <meta property="og:url" content="/cs/btc-czk/">
 <meta property="og:image" content="../../assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
    "@type": "WebPage",
    "url": "/cs/btc-czk/",
    "name": "Směna BTC na CZK v Praze | SwapMe",
-   "description": "Směňte BTC na CZK v Praze s živým člověkem na Telegramu. Kurz pro vaši přesnou částku znáte dřív, než se rozhodnete.",
+   "description": "Směňte BTC na CZK v Praze se živým člověkem na Telegramu. Kurz pro vaši přesnou částku znáte dřív, než se rozhodnete.",
    "inLanguage": "cs",
    "about": {
     "@type": "FinancialService",
@@ -90,7 +90,7 @@
      "name": "Kde vás najdu?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Jsme v Praze. Na Poříčí 1071/17, 110 00 Praha."
+      "text": "Jsme v Praze. Na Poříčí 1071/17, 110 00 Praha. Před návštěvou nám napište na Telegram."
      }
     }
    ]
@@ -116,26 +116,27 @@
   <div class="hero-copy">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../cs/">Úvod</a> <span aria-hidden="true">/</span> <span>BTC &rarr; CZK</span></nav>
     <h1><span class="w"><span style="--i:0">Směna</span></span> <span class="w"><span style="--i:1">BTC</span></span> <span class="w"><span style="--i:2">na</span></span> <span class="w"><span style="--i:3">CZK</span></span> <span class="w"><span style="--i:4">v</span></span> <span class="w"><span style="--i:5">Praze</span></span></h1>
-    <p class="lead">Směňte BTC na CZK v Praze s živým člověkem na Telegramu. Kurz pro vaši přesnou částku znáte dřív, než se rozhodnete. Bitcoin se rychle hýbe, proto vám kurz pošleme pro přesnou částku ve chvíli, kdy se zeptáte. Koruny potřebujete na běžný život v Praze: nájem, obchody a účty.</p>
-    <form class="builder" data-builder data-tg="swapme420" data-msg="Dobrý den, SwapMe! Chtěl(a) bych směnit {amount}{have} na {want}." data-soon="Odkaz na náš Telegram tu bude už brzy.">
+    <p class="lead">Směňte BTC na CZK v Praze se živým člověkem na Telegramu. Kurz pro vaši přesnou částku znáte dřív, než se rozhodnete.</p>
+    <form class="builder" action="https://t.me/swapme420" method="get" target="_blank" rel="noopener" data-builder data-err="Zadejte prosím částku jen číslicemi." data-tg="swapme420" data-msg="Dobrý den, SwapMe! Mám zájem o směnu {amount}{have} na {want}." data-soon="Odkaz na náš Telegram tu bude už brzy.">
       <div class="field"><label for="have">Mám</label><select id="have" name="have"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC" selected>BTC</option><option value="CZK">CZK</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div>
       <button class="flip" type="button" data-flip aria-label="Prohodit směr" title="Prohodit směr">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 7h12m0 0-4-4m4 4-4 4M17 17H5m0 0 4 4m-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="field"><label for="want">Chci</label><select id="want" name="want"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="CZK" selected>CZK</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div>
-      <div class="field field-amount"><label for="amount">Částka</label><input id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="např. 1000"></div>
+      <div class="field field-amount"><label for="amount">Částka</label><input id="amount" name="amount" inputmode="decimal" enterkeyhint="send" autocomplete="off" placeholder="např. 1000"></div>
       <button class="btn btn-go" type="submit">Zjistit dnešní kurz na Telegramu</button>
-      <p class="builder-note" data-note>Odpovíme kurzem pro vaši částku. Jestli směnu provedete, rozhodnete vy.</p>
+      <p class="builder-note" data-note aria-live="polite">Odpovíme kurzem pro vaši částku. Jestli směnu provedete, rozhodnete vy.</p>
     </form>
+    <p class="pair-more">Bitcoin se rychle hýbe, proto vám kurz pošleme pro přesnou částku ve chvíli, kdy se zeptáte. Koruny potřebujete na běžný život v Praze: nájem, obchody a účty.</p>
   </div>
   <div class="hero-art" data-stage data-fox="../../assets/fox.webp">
     <img class="hero-fox" src="../../assets/fox.webp" alt="Liška SwapMe ukazuje palec nahoru" width="569" height="1000" fetchpriority="high">
   </div>
 </section>
 <section class="how" id="how"><h2>Jak probíhá směna</h2><ol class="steps" data-reveal><li><span class="step-n" aria-hidden="true">1</span><h3>Napište nám</h3><p>Na Telegramu nám napište, co máte, co chcete a kolik.</p></li><li><span class="step-n" aria-hidden="true">2</span><h3>Získejte kurz</h3><p>Pošleme kurz pro vaši přesnou částku, takže výsledek znáte předem.</p></li><li><span class="step-n" aria-hidden="true">3</span><h3>Směňte</h3><p>Domluvíme čas a způsob vypořádání a směna je hotová.</p></li></ol></section>
-<section class="faq" id="faq"><h2>Otázky</h2><details><summary><h3>Jak zjistím kurz?</h3></summary><p>Napište nám na Telegram, co a kolik chcete směnit. Odpovíme kurzem pro tuto částku a vy se rozhodnete.</p></details><details><summary><h3>Potřebuji doklad totožnosti?</h3></summary><p>Řídíme se českými pravidly proti praní peněz, proto vás u některých částek požádáme o ověření totožnosti.</p></details><details><summary><h3>Kde vás najdu?</h3></summary><p>Jsme v Praze. Na Poříčí 1071/17, 110 00 Praha.</p></details></section>
+<section class="faq" id="faq"><h2>Otázky</h2><details><summary><h3>Jak zjistím kurz?</h3></summary><p>Napište nám na Telegram, co a kolik chcete směnit. Odpovíme kurzem pro tuto částku a vy se rozhodnete.</p></details><details><summary><h3>Potřebuji doklad totožnosti?</h3></summary><p>Řídíme se českými pravidly proti praní peněz, proto vás u některých částek požádáme o ověření totožnosti.</p></details><details><summary><h3>Kde vás najdu?</h3></summary><p>Jsme v Praze. Na Poříčí 1071/17, 110 00 Praha. Před návštěvou nám napište na Telegram.</p></details></section>
 <section class="where" id="where"><h2>Další směny</h2><ul class="pair-links"><li><a href="../usdt-czk/">USDT &rarr; CZK</a></li><li><a href="../usdt-eur/">USDT &rarr; EUR</a></li><li><a href="../usdc-eur/">USDC &rarr; EUR</a></li></ul>
-  <p class="where-note">Praha, Česká republika. Na Poříčí 1071/17, 110 00 Praha.</p></section>
+  <p class="where-note">Praha, Česká republika. Na Poříčí 1071/17, 110 00 Praha. Před návštěvou nám napište na Telegram. Každý den 10:00–18:00. Návštěva kanceláře jen po domluvě.</p></section>
 </main>
 <footer class="foot">
   <img src="../../assets/logo.webp" alt="SwapMe" width="395" height="70" loading="lazy">

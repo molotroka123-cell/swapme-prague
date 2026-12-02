@@ -90,7 +90,7 @@
      "name": "Где вы находитесь?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Мы в Праге. Na Poříčí 1071/17, 110 00 Praha."
+      "text": "Мы в Праге. Na Poříčí 1071/17, 110 00 Praha. Перед визитом напишите нам в Telegram."
      }
     }
    ]
@@ -116,26 +116,27 @@
   <div class="hero-copy">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../ru/">Главная</a> <span aria-hidden="true">/</span> <span>BTC &rarr; CZK</span></nav>
     <h1><span class="w"><span style="--i:0">Обмен</span></span> <span class="w"><span style="--i:1">BTC</span></span> <span class="w"><span style="--i:2">на</span></span> <span class="w"><span style="--i:3">CZK</span></span> <span class="w"><span style="--i:4">в</span></span> <span class="w"><span style="--i:5">Праге</span></span></h1>
-    <p class="lead">Обменяйте BTC на CZK в Праге с живым человеком в Telegram. Курс на вашу точную сумму вы узнаёте до того, как решите. Биткоин быстро меняется в цене, поэтому мы присылаем курс на вашу точную сумму в момент запроса. Кроны нужны для жизни в Праге: аренда, магазины и счета.</p>
-    <form class="builder" data-builder data-tg="swapme420" data-msg="Здравствуйте, SwapMe! Хочу обменять {amount}{have} на {want}." data-soon="Ссылка на наш Telegram скоро появится здесь.">
+    <p class="lead">Обменяйте BTC на CZK в Праге с живым человеком в Telegram. Курс на вашу точную сумму вы узнаёте до того, как решите.</p>
+    <form class="builder" action="https://t.me/swapme420" method="get" target="_blank" rel="noopener" data-builder data-err="Укажите сумму только цифрами." data-tg="swapme420" data-msg="Здравствуйте, SwapMe! Хочу обменять {amount}{have} на {want}." data-soon="Ссылка на наш Telegram скоро появится здесь.">
       <div class="field"><label for="have">У меня</label><select id="have" name="have"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC" selected>BTC</option><option value="CZK">CZK</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div>
       <button class="flip" type="button" data-flip aria-label="Поменять направление" title="Поменять направление">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 7h12m0 0-4-4m4 4-4 4M17 17H5m0 0 4 4m-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="field"><label for="want">Хочу</label><select id="want" name="want"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="CZK" selected>CZK</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div>
-      <div class="field field-amount"><label for="amount">Сумма</label><input id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="например, 1000"></div>
-      <button class="btn btn-go" type="submit">Узнать курс в Telegram</button>
-      <p class="builder-note" data-note>Мы ответим курсом на вашу сумму. Решение об обмене принимаете вы.</p>
+      <div class="field field-amount"><label for="amount">Сумма</label><input id="amount" name="amount" inputmode="decimal" enterkeyhint="send" autocomplete="off" placeholder="например, 1000"></div>
+      <button class="btn btn-go" type="submit">Узнать курс на сегодня в Telegram</button>
+      <p class="builder-note" data-note aria-live="polite">Мы ответим курсом на вашу сумму. Решение об обмене принимаете вы.</p>
     </form>
+    <p class="pair-more">Биткоин быстро меняется в цене, поэтому мы присылаем курс на вашу точную сумму в момент запроса. Кроны нужны для жизни в Праге: аренда, магазины и счета.</p>
   </div>
   <div class="hero-art" data-stage data-fox="../../assets/fox.webp">
     <img class="hero-fox" src="../../assets/fox.webp" alt="Лис SwapMe показывает большой палец" width="569" height="1000" fetchpriority="high">
   </div>
 </section>
 <section class="how" id="how"><h2>Как проходит обмен</h2><ol class="steps" data-reveal><li><span class="step-n" aria-hidden="true">1</span><h3>Напишите нам</h3><p>Расскажите в Telegram, что у вас есть, что хотите получить и сколько.</p></li><li><span class="step-n" aria-hidden="true">2</span><h3>Получите курс</h3><p>Пришлём курс на вашу точную сумму, и вы заранее знаете результат.</p></li><li><span class="step-n" aria-hidden="true">3</span><h3>Обменяйте</h3><p>Договоримся о времени и способе расчёта, и обмен готов.</p></li></ol></section>
-<section class="faq" id="faq"><h2>Вопросы</h2><details><summary><h3>Как узнать курс?</h3></summary><p>Напишите нам в Telegram, что и сколько хотите обменять. Мы ответим курсом на эту сумму, а решение за вами.</p></details><details><summary><h3>Нужен ли документ?</h3></summary><p>Мы соблюдаем чешские правила противодействия отмыванию денег, поэтому для некоторых сумм просим подтвердить личность.</p></details><details><summary><h3>Где вы находитесь?</h3></summary><p>Мы в Праге. Na Poříčí 1071/17, 110 00 Praha.</p></details></section>
+<section class="faq" id="faq"><h2>Вопросы</h2><details><summary><h3>Как узнать курс?</h3></summary><p>Напишите нам в Telegram, что и сколько хотите обменять. Мы ответим курсом на эту сумму, а решение за вами.</p></details><details><summary><h3>Нужен ли документ?</h3></summary><p>Мы соблюдаем чешские правила противодействия отмыванию денег, поэтому для некоторых сумм просим подтвердить личность.</p></details><details><summary><h3>Где вы находитесь?</h3></summary><p>Мы в Праге. Na Poříčí 1071/17, 110 00 Praha. Перед визитом напишите нам в Telegram.</p></details></section>
 <section class="where" id="where"><h2>Другие обмены</h2><ul class="pair-links"><li><a href="../usdt-czk/">USDT &rarr; CZK</a></li><li><a href="../usdt-eur/">USDT &rarr; EUR</a></li><li><a href="../usdc-eur/">USDC &rarr; EUR</a></li></ul>
-  <p class="where-note">Прага, Чехия. Na Poříčí 1071/17, 110 00 Praha.</p></section>
+  <p class="where-note">Прага, Чехия. Na Poříčí 1071/17, 110 00 Praha. Перед визитом напишите нам в Telegram. Каждый день 10:00–18:00. Визит в офис только по договорённости.</p></section>
 </main>
 <footer class="foot">
   <img src="../../assets/logo.webp" alt="SwapMe" width="395" height="70" loading="lazy">
